@@ -12,10 +12,10 @@
 //! **delay slot** rather than to the branch, so the arithmetic here is not
 //! `pc + imm * 4` and a reader who assumes it is will be one word out.
 
+use ::core::fmt;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use core::fmt;
 
 use super::cp0;
 use super::isa::{self, Fmt, Op, REG_NAMES};

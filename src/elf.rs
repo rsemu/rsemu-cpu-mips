@@ -22,9 +22,9 @@
 //! from the `Elf32_Ehdr`, `Elf32_Phdr`, `Elf32_Shdr` and `Elf32_Sym` structure
 //! definitions.
 
+use ::core::fmt;
 use alloc::string::String;
 use alloc::vec::Vec;
-use core::fmt;
 
 use super::isa::Endian;
 

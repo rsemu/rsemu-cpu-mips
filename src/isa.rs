@@ -50,7 +50,7 @@
 //! processor-control instructions and their operand forms. Field positions are
 //! transcribed from the three instruction-format figures (I, J and R type).
 
-use core::fmt;
+use ::core::fmt;
 
 /// Which extra capability an encoding needs from the configured part.
 ///

@@ -20,7 +20,7 @@ pub static MIPS_MINI: CatalogEntry = CatalogEntry {
     name: "mips-mini",
     summary: "a minimal MIPS R3000A board: 25 MHz, a physical 32-bit space, a kseg1 boot ROM, RAM",
     media: &["firmware"],
-    source: include_str!("../../../machines/mips-mini.machine"),
+    source: include_str!("../machines/mips-mini.machine"),
 };
 
 /// Add this family's boards, chip templates and built-in images to `c`, and

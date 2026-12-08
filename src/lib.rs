@@ -57,7 +57,7 @@
 //! and is also how real guests probe for features.
 //!
 //! ```
-//! use rsemu::cpu::mips::{Arch, Config};
+//! use rsemu_cpu_mips::{Arch, Config};
 //!
 //! // The PlayStation's part has no TLB and no coprocessor 1.
 //! assert!(!Config::new(Arch::LR33300).arch.tlb);
@@ -68,8 +68,8 @@
 //!
 //! ```
 //! use std::sync::Arc;
-//! use rsemu::core::space::{AddressSpace, RamStore, Region};
-//! use rsemu::cpu::mips::{Arch, Config, Cpu};
+//! use rsemu_core::space::{AddressSpace, RamStore, Region};
+//! use rsemu_cpu_mips::{Arch, Config, Cpu};
 //!
 //! // 64 KiB of RAM at physical zero, holding `addiu $v0, $zero, 42`.
 //! let ram = Arc::new(RamStore::new(0x1_0000));
@@ -115,6 +115,33 @@
 //! R3000-era source and a MIPS32 one disagree, this core follows the former
 //! and says so at the point it matters. No emulator source of any licence was
 //! opened for any part of this core.
+
+#![cfg(feature = "cpu-mips")]
+#![cfg_attr(not(feature = "std"), no_std)]
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
+extern crate alloc;
+
+// Path-preserving imports (rsemu docs/split/design.md §1.1). The code here
+// moved out of the rsemu monolith and still names `crate::core::…`,
+// `crate::dev::…` and so on; these resolve those paths to the crates that
+// hold them now. Transitional: the paths can be rewritten to the direct form
+// at leisure.
+#[allow(unused_imports)]
+use rsemu_core as core;
+#[allow(unused_imports)]
+use rsemu_core::host;
+#[allow(unused_imports)]
+use rsemu_core::machine;
+#[allow(unused_imports)]
+pub(crate) mod cpu {
+    pub(crate) use crate as mips;
+}
+#[allow(unused_imports)]
+pub(crate) mod dev {
+    pub(crate) use rsemu_core::dev::*;
+    pub(crate) use rsemu_core::dt::fdt;
+}
 
 pub mod cp0;
 pub mod disasm;
@@ -1301,7 +1328,7 @@ impl WireSink for ResetPin {
 /// implements.
 #[must_use]
 pub fn describe_isa() -> String {
-    use core::fmt::Write as _;
+    use ::core::fmt::Write as _;
     let mut out = String::new();
     for insn in isa::TABLE {
         let _ = writeln!(
