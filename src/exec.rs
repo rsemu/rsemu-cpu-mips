@@ -65,9 +65,9 @@
 use alloc::vec;
 use alloc::vec::Vec;
 
-use crate::core::exec::{Access as ExitAccess, Exit, ExitMask, ExitReason};
-use crate::core::space::{AccessPurpose, AddressSpace, MemAttrs};
-use crate::core::value::Width;
+use rsemu_core::exec::{Access as ExitAccess, Exit, ExitMask, ExitReason};
+use rsemu_core::space::{AccessPurpose, AddressSpace, MemAttrs};
+use rsemu_core::value::Width;
 
 use super::cp0::{
     Cp0, GENERAL_VECTOR, GENERAL_VECTOR_BEV, Lines, Lookup, REFILL_VECTOR, REFILL_VECTOR_BEV,

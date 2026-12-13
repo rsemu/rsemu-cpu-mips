@@ -21,13 +21,13 @@ use alloc::sync::Arc;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use crate::core::device::{Device, ResetKind};
-use crate::core::error::Result;
-use crate::core::exec::{ExitMask, ExitReason, ExitingCore};
-use crate::core::props::Props;
-use crate::core::space::{AddressSpace, RamStore, Region};
-use crate::core::state::{MachineShape, Migrations, StateReader, StateWriter};
-use crate::core::value::Endian as RegionEndian;
+use rsemu_core::device::{Device, ResetKind};
+use rsemu_core::error::Result;
+use rsemu_core::exec::{ExitMask, ExitReason, ExitingCore};
+use rsemu_core::props::Props;
+use rsemu_core::space::{AddressSpace, RamStore, Region};
+use rsemu_core::state::{MachineShape, Migrations, StateReader, StateWriter};
+use rsemu_core::value::Endian as RegionEndian;
 
 use super::cp0::{self, Cp0, TlbEntry, cause_bits, exc, reg, status};
 use super::isa::Endian;
@@ -1616,7 +1616,7 @@ fn an_unarmed_syscall_vectors_the_way_a_machine_needs() {
 /// and an exception the exit mask handed to the host not at all.
 #[test]
 fn every_exception_taken_is_counted_once_for_the_exc_channel() {
-    let _exc = crate::core::trace::counting_exceptions();
+    let _exc = rsemu_core::trace::counting_exceptions();
     let h = Harness::r3000a(&[SYSCALL, BREAK, lw(T0, 0, 1), SYSCALL, nop(), nop()]);
     // The vector is in RAM that holds nothing, so step each exception alone
     // and put the PC back on the next one.

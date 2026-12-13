@@ -30,7 +30,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::core::sync::{AtomicBool, AtomicU32, Ordering};
+use rsemu_core::sync::{AtomicBool, AtomicU32, Ordering};
 
 use super::isa::Endian;
 
@@ -551,7 +551,7 @@ pub struct Lines {
     /// anything. Not guest state, like its neighbours: it is in no snapshot
     /// and not in the state hash, and since a reset replaces the `State` but
     /// never this struct, it survives a reset too.
-    exceptions: crate::core::trace::Exceptions,
+    exceptions: rsemu_core::trace::Exceptions,
 }
 
 impl Default for Lines {
@@ -559,7 +559,7 @@ impl Default for Lines {
         Lines {
             hw: AtomicU32::new(0),
             reset: AtomicBool::new(false),
-            exceptions: crate::core::trace::Exceptions::new(Lines::EXC_CODES),
+            exceptions: rsemu_core::trace::Exceptions::new(Lines::EXC_CODES),
         }
     }
 }
@@ -605,7 +605,7 @@ impl Lines {
     /// RISC Architecture*, the exception-code table; `trap` and `fpe` as the
     /// MIPS32 PRA's `Cause` register table numbers them, though an R3000
     /// raises neither), and anything reserved as `exccode-<n>`.
-    pub(super) fn exception_report(&self) -> Vec<crate::core::trace::ExceptionCount> {
+    pub(super) fn exception_report(&self) -> Vec<rsemu_core::trace::ExceptionCount> {
         self.exceptions.report(|code| {
             if code >= Lines::EXC_INT_BASE {
                 return (alloc::format!("int.ip{}", code - Lines::EXC_INT_BASE), true);

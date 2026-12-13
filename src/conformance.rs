@@ -106,7 +106,7 @@ use alloc::vec::Vec;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use crate::core::space::{AddressSpace, RamStore, Region, UnassignedPolicy};
+use rsemu_core::space::{AddressSpace, RamStore, Region, UnassignedPolicy};
 
 use super::cp0::{Segment, cause_bits};
 use super::{Arch, Config, Cpu};
