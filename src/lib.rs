@@ -1,4 +1,7 @@
 //! MIPS — an LSI/MIPS R3000A-compatible 32-bit interpreter.
+
+// Keep the summary when this component is disabled. The links below need its API.
+#![cfg(feature = "cpu-mips")]
 //!
 //! MIPS I integer, R3000-style coprocessor 0 with the full exception model,
 //! the 64-entry TLB, the fixed `kuseg`/`kseg0`/`kseg1`/`kseg2` map, `HI`/`LO`
@@ -116,7 +119,6 @@
 //! and says so at the point it matters. No emulator source of any licence was
 //! opened for any part of this core.
 
-#![cfg(feature = "cpu-mips")]
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
